@@ -205,13 +205,13 @@ header p{margin:6px 0 0;color:var(--mut)}
   display:none;
 }
 
-/* Indicador de rama creada tras Days of Future Past y recuadros de cameo en El Vacío */
+/* Indicador de rama creada y recuadros de salto/cameo entre universos */
 .branch-marker{
   --mc:#22d3ee;
   position:relative;
   z-index:4;
-  width:176px;
-  flex:0 0 176px;
+  width:184px;
+  flex:0 0 184px;
   padding:10px 12px;
   border-radius:10px;
   border:1.5px dashed var(--mc);
@@ -558,10 +558,10 @@ const L = [
 const FORKS = [
   { fromLane:"mcu",   fromTitle:"The Avengers",               toLane:"rama",   toTitle:"Loki (T1 y T2)" },
   { fromLane:"mcu",   fromTitle:"Avengers: Endgame",          toLane:"rama",   toTitle:"What If…? (T1)" },
-  { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"raimi",  toTitle:"Cruce en No Way Home" },
-  { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"webb",   toTitle:"Cruce en No Way Home" },
-  { fromLane:"xmod",  fromTitle:"Cruce en Doomsday",          toLane:"mcu",    toTitle:"Avengers: Doomsday" },
-  { fromLane:"ff828", fromTitle:"Cruce hacia Avengers: Doomsday", toLane:"mcu", toTitle:"Avengers: Doomsday" }
+  { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"raimi",  toMarkerKey:"raimi::2024::Cruce en No Way Home" },
+  { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"webb",   toMarkerKey:"webb::2024::Cruce en No Way Home" },
+  { fromLane:"xmod",  fromMarkerKey:"xmod::2028::Cruce en Doomsday",              toLane:"mcu", toTitle:"Avengers: Doomsday" },
+  { fromLane:"ff828", fromMarkerKey:"ff828::1968::Cruce hacia Avengers: Doomsday", toLane:"mcu", toTitle:"Avengers: Doomsday" }
 ];
 
 // Formato: [lane, year, title, kind, review, imgUrl, hideYearInBadge]
@@ -587,7 +587,7 @@ const E = [
   ["mcu",2015,"Daredevil (T2)","S","Reseña: Matt Murdock choca con los métodos letales de Frank Castle (Punisher) mientras reaparece Elektra y La Mano amplía su presencia en la ciudad.","https://imgs.search.brave.com/WW59mBheCFnXFrWeS26iNf7QiU7UsxLqRS9xBeCjf_Q/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2EzLzM3/LzgzL2EzMzc4MzIy/ODU3NjUzMjVlYWU2/ZjhmNDQ3MjkwZjJj/LmpwZw"],
   ["mcu",2015,"Luke Cage (T1)","S","Reseña: Dotado de piel irrompible y gran fuerza tras un experimento, Luke Cage intenta llevar una vida discreta en Harlem hasta que la corrupción local lo obliga a defender el barrio.","https://imgs.search.brave.com/eUVMqbnBDuytJS77eZtAac3_NjSq3ZWWDWeL-nJDFSw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/ZXNwYWNpb21hcnZl/bGl0YS5jb20vaW1h/Z2VzL2ZpY2hhcy9s/dWtlLWNhZ2UtdGVt/cG9yYWRhLTEtcG9z/dGVyLndlYnA"],
   ["mcu",2016,"Captain America: Civil War","F","Reseña: En 2016, las consecuencias de las misiones de los Vengadores provocan los Acuerdos de Sokovia y dividen al equipo en dos bandos liderados por Capitán América e Iron Man.","https://imgs.search.brave.com/raltGSRBLFUkCnt_J2eWvKzFkTAIBmb5OXazynR5njU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9lbi90aHVtYi81/LzUzL0NhcHRhaW5f/QW1lcmljYV9DaXZp/bF9XYXJfcG9zdGVy/LmpwZy8yNTBweC1D/YXB0YWluX0FtZXJp/Y2FfQ2l2aWxfV2Fy/X3Bvc3Rlci5qcGc_/dXRtX3NvdXJjZT1l/bi53aWtpcGVkaWEu/b3JnJnV0bV9jYW1w/YWlnbj1wYXJzZXIm/dXRtX2NvbnRlbnQ9/dGh1bWJuYWls"],
-  ["mcu",2016,"Black Widow","F","Reseña: Tras los sucesos de Civil War en 2016, Natasha Romanoff regresa a su pasado en la Habitación Roja para reunirse con su familia adoptiva y detener a Dreykov.","https://imgs.search.brave.com/2tD6KOmcjku0LCmLYMuLLR4BI5jydlwgpnInmJJdj_g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9lbi90aHVtYi9l/L2U5L0JsYWNrX1dp/ZG93XygyMDIxX2Zp/bG0pX3Bvc3Rlci5q/cGcvMjUwcHgtQmxh/Y2tfV2lkb3dfKDIw/MjFfZmlsbSlfcG9z/dGVyLmpwZz91dG1f/c291cmNlPWVuLndp/a2lwZWRpYS5vcmcm/dXRtX2NhbXBhaWduPXBhcnNlciZ1dG1f/Y29udGVudD10aHVt/Ym5haWw"],
+  ["mcu",2016,"Black Widow","F","Reseña: Tras los sucesos de Civil War en 2016, Natasha Romanoff regresa a su pasado en la Habitación Roja para reunirse con su familia adoptiva y detener a Dreykov.","https://imgs.search.brave.com/HkpCUgS7YP10johD1oCHlvz7DZ2QQJ6Fc5uupfPhzjE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3dIdUFrNzJ1/MkY3YTZJTzdMdVRU/UmpjQmNlYy5qcGc"],
   ["mcu",2016,"Black Panther","F","Reseña: En 2016, T'Challa vuelve a Wakanda para asumir el trono como rey y Black Panther, pero su liderazgo y la política de aislamiento del país son desafiados por Erik Killmonger.","https://imgs.search.brave.com/BLVshkiUdWHhLgiYR6bBwM-YMf9aDofX6URXUYI0Yuw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vZC9kNi9C/bGFja19QYW50aGVy/XyhmaWxtKV9wb3N0/ZXIuanBnP3V0bV9z/b3VyY2U9ZW4ud2lr/aXBlZGlhLm9yZyZ1/dG1fY2FtcGFpZ249/cGFyc2VyJnV0bV9j/b250ZW50PXRodW1i/bmFpbF91bnNjYWxl/ZA"],
   ["mcu",2016,"Spider-Man: Homecoming","F","Reseña: En 2016, Peter Parker (Tom Holland) intenta demostrar que está listo para ser más que un héroe local bajo la supervisión de Tony Stark mientras enfrenta al Buitre.","https://imgs.search.brave.com/DUKmlDnoNVxPUF8-QhM7arzcJY23XXZ70B-0DRxco-c/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2I5L2Jk/L2YwL2I5YmRmMGU1/NDZjNjQxMzU0ZDc3/MmViMGY1ZmE5NGM4/LmpwZw"],
   ["mcu",2016,"Doctor Strange","F","Reseña: Entre finales de 2016 y 2017, tras un accidente que arruina su carrera como neurocirujano, Stephen Strange viaja a Kamar-Taj y descubre las artes místicas.","https://imgs.search.brave.com/Ft8E74U_hiLPoMGujIqqjpVKsCHtMqGuFer4IE2HX24/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL00v/TVY1Qk5qZ3dOekF6/TmprMU5sNUJNbDVC/YW5CblhrRnRaVGd3/TXpRMk5qSTFPVEVA/LmpwZw"],
@@ -614,7 +614,7 @@ const E = [
   ["mcu",2024,"Spider-Man: No Way Home","FB","Reseña: A finales de 2024, tras revelarse la identidad de Peter Parker, un hechizo altera el multiverso atrayendo a los Spider-Man de Tobey Maguire y Andrew Garfield.","https://imgs.search.brave.com/lOZmfDIfz42tKciQ7OkCZE2hmWGmNnyWh0xeTg7KLqc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3VKWVlpelN1/QTlZM0RDczBxUzRx/V3ZIZlpnNC5qcGc"],
   ["mcu",2024,"Doctor Strange in the Multiverse of Madness","FB","Reseña: Tras No Way Home en 2024, Stephen Strange y America Chavez huyen a través de distintas realidades para proteger el poder del multiverso.","https://imgs.search.brave.com/ax5guK3ySoRJPSC1bBoSzZvyqZEve6reVYpNxNa_BzA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1kb2N0/b3Itc3RyYW5nZS1p/bi10aGUtbXVsdGl2/ZXJzZS1vZi12MC1n/OGdlaWcxb25vaDgx/LmpwZz93aWR0aD02/NDAmY3JvcD1zbWFy/dCZhdXRvPXdlYnAm/cz1hNGRlN2ZhY2Q3/YzU2ZDBhNzQxNjhh/YjMzODJmMGE0YzZh/ZGMyY2Y1"],
   ["mcu",2024,"Hawkeye","S","Reseña: En la Navidad de 2024, Clint Barton intenta pasar las fiestas en Nueva York con su familia pero debe aliarse con Kate Bishop.","https://imgs.search.brave.com/23J1mQpR0V8P-05mhJvY0iiXK0atX8bp6HO8ZWDIgRo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2NWU1NiaFBH/ZFZxVzNZVmxrMld1/UU44dFUxRC5qcGc"],
-  ["mcu",2025,"Moon Knight","S","Reseña: En 2025, Steven Grant descubre que comparte cuerpo con el mercenario Marc Spector y que ambos están ligados al dios lunar Khonshu.","https://imgs.search.brave.com/XV_QRCw1wu4pXfuZQVjFFC35KGBdLsqHKt00Z8uhIOI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c3VwZXJoZXJvaHlw/ZS5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjIvMDkv/d2VyZXdvbGYtYnkt/bmlnaHQtcG9zdGVy/LmpwZWc_cT01MCZm/aXQ9Y3JvcCZ3PTc1/MCZkcHI9MS41"],
+  ["mcu",2025,"Moon Knight","S","Reseña: En 2025, Steven Grant descubre que comparte cuerpo con el mercenario Marc Spector y que ambos están ligados al dios lunar Khonshu.","https://imgs.search.brave.com/iWq6ikahXEWeDsI8houlf6QItVo6C8hAienii57zwK0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2RLamJQYVJW/M1JvVEM1cTZJdXlF/TkxZeXk3eS5qcGc"],
   ["mcu",2025,"Black Panther: Wakanda Forever","F","Reseña: Tras la muerte del rey T'Challa, Shuri y los líderes de Wakanda deben proteger su nación cuando surge una amenaza submarina liderada por Namor.","https://imgs.search.brave.com/O-18C8v98YF_50RQeU9i4zeDDHrCJu-qPXFk5fwAigA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1ibGFj/ay1wYW50aGVyLXdh/a2FuZGEtZm9yZXZl/ci12MC1zdnNkZjZv/cTlscjkxLmpwZz93/aWR0aD02NDAmY3Jv/cD1zbWFydCZhdXRv/PXdlYnAmcz01MWE1/NzU4YjkwYWFiODI3/Yjc0ZjM3Njc2YjRj/OTYzOWJkZjQxYjNl"],
   ["mcu",2025,"Echo","S","Reseña: Maya Lopez regresa a su ciudad natal en Oklahoma para reconectar con sus raíces y su familia.","https://imgs.search.brave.com/VezAiGTTIclAdcVMnSGbccfaX6kKq02-wZnN6wvHf0M/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1tYXJ2/ZWwtc3R1ZGlvcy1l/Y2hvLXYwLW1uNmg5/NG1pcDV5YjEuanBn/P3dpZHRoPTY0MCZj/cm9wPXNtYXJ0JmF1/dG89d2VicCZzPWIy/MmRmNGIwNjRhZjZj/N2FiYjllODExNDgz/NmNkMDg0N2M2YTEy/YzI"],
   ["mcu",2025,"She-Hulk: Attorney at Law","S","Reseña: La abogada Jennifer Walters obtiene poderes gamma similares a los de Hulk y encabeza una división legal de casos sobrehumanos.","https://imgs.search.brave.com/Fy3WzT2cai72WCmjP7bT8ZTXvekGCFv0Jm1I5mjgOAI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1zaGUt/aHVsay1hdHRvcm5l/eS1hdC1sYXctdjAt/aGppd3dqejd6MzA5/MS5qcGc_d2lkdGg9/NjQwJmNyb3A9c21h/cnQmYXV0bz13ZWJw/JnM9MTJlYjFjZmQy/NWZlZjUzZjU5YzRh/MGU1ZmJjNGQxZTVh/MTJkNjE4NA"],
@@ -676,12 +676,10 @@ const E = [
   ["raimi",2002,"Spider-Man (Tobey)","F","Reseña: Estrenada y situada en 2002, Peter Parker (Tobey Maguire) asume su responsabilidad tras obtener poderes arácnidos y enfrenta al Duende Verde."],
   ["raimi",2004,"Spider-Man 2 (Tobey)","F","Reseña: En 2004, agobiado por su doble vida, Peter Parker debe detener al brillante Doctor Octopus."],
   ["raimi",2007,"Spider-Man 3 (Tobey)","F","Reseña: En 2007, Peter enfrenta el rencor de Harry Osborn, al Hombre de Arena y a un simbionte alienígena."],
-  ["raimi",2024,"Cruce en No Way Home","FB","Reseña: El Peter Parker de Tobey Maguire cruza hacia la línea de Tom Holland para ayudar a sus variantes."],
 
   // --- SPIDER-MAN (ANDREW GARFIELD) ---
   ["webb",2012,"The Amazing Spider-Man (Andrew)","F","Reseña: En 2012, Peter Parker (Andrew Garfield) investiga la desaparición de sus padres y enfrenta al Lagarto."],
   ["webb",2014,"The Amazing Spider-Man 2 (Andrew)","F","Reseña: En 2014, Peter enfrenta a Electro y a Harry Osborn en una historia marcada por la tragedia."],
-  ["webb",2024,"Cruce en No Way Home","FB","Reseña: El Peter Parker de Andrew Garfield llega a la realidad de Tom Holland y encuentra redención."],
 
   // --- SPIDER-VERSE ---
   ["verse",2018,"Spider-Man: Into the Spider-Verse","FB","Reseña: Estrenada en 2018, Miles Morales de Brooklyn (Tierra-1610) asume el manto de Spider-Man y conoce a héroes de otras dimensiones."],
@@ -690,13 +688,13 @@ const E = [
   ["verse",9000,"Spider-Gwen / Spider-Punk","F","Reseña: Proyectos animados ligados al universo del Spider-Verse en desarrollo."],
 
   // --- SONY (SSU) ---
-  ["ssu",1933,"Spider-Noir","S","Reseña: Ambientada en la época de los años 1930 (en 1933, tras el pasado de Ben Reilly en los años 20), en un Nueva York alternativo en blanco y negro."],
-  ["ssu",2018,"Venom","F","Reseña: En 2018, el periodista Eddie Brock se convierte en anfitrión de Venom y lucha contra Carlton Drake y Riot."],
-  ["ssu",2021,"Venom: Let There Be Carnage","FB","Reseña: En 2021, Eddie Brock y Venom enfrentan a Cletus Kasady y a Carnage, con un breve salto dimensional."],
-  ["ssu",2022,"Morbius","FB","Reseña: En 2022, Michael Morbius busca curar una enfermedad sanguínea y adquiere rasgos vampíricos."],
-  ["ssu",2024,"Madame Web","F","Reseña: En 2024, Cassandra Webb experimenta visiones clarividentes que conectan a tres jóvenes con un futuro peligroso."],
-  ["ssu",2024,"Venom: The Last Dance","FB","Reseña: En 2024, Eddie Brock y Venom huyen mientras su vínculo llega a un punto decisivo."],
-  ["ssu",2024,"Kraven the Hunter","F","Reseña: Relato de origen sobre Sergei Kravinoff antes de convertirse en un temido cazador."],
+  ["ssu",1933,"Spider-Noir","S","Reseña: Ambientada en la época de los años 1930 (en 1933, tras el pasado de Ben Reilly en los años 20), en un Nueva York alternativo en blanco y negro.","https://imgs.search.brave.com/6Q3DJKhYHc6Odqj2G3Jf3z_gHdMmS0inXfV1vvwVhKc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vc2NpZmli/ci53b3JkcHJlc3Mu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDI2LzAyLzYtc3Bp/ZGVyLW5vaXItbmV3/LXBvc3Rlci1ibGFj/ay13aGl0ZS5qcGc_/dz00NzEmaD01ODkm/c3NsPTE"],
+  ["ssu",2018,"Venom","F","Reseña: En 2018, el periodista Eddie Brock se convierte en anfitrión de Venom y lucha contra Carlton Drake y Riot.","https://imgs.search.brave.com/4-B4zKYSGP0bRCzjYHIAd3_HFjNax3gWWlUd-326SPA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2dCN1RoSXRG/aVJGdzE4U3NFMWdX/SEE5MmVyaS5qcGc"],
+  ["ssu",2021,"Venom: Let There Be Carnage","FB","Reseña: En 2021, Eddie Brock y Venom enfrentan a Cletus Kasady y a Carnage, con un breve salto dimensional.","https://imgs.search.brave.com/ahLdsKbKhwudC2yFRAiGl-A4EcvgSvUJi_gXLtfa-pU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3o3MEtyWnZF/dlJCQTlNOHJSbWU2/WDJSUUFTUC5qcGc"],
+  ["ssu",2022,"Morbius","FB","Reseña: En 2022, Michael Morbius busca curar una enfermedad sanguínea y adquiere rasgos vampíricos.","https://imgs.search.brave.com/D3ulgYg3VKs3Z0fM1c_GP0SjBblWvHDKL4JKVD-bzXo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzVvaTJrZXFy/QXpTOHcxQXFYSDhp/blBzMndSMC5qcGc"],
+  ["ssu",2024,"Madame Web","F","Reseña: En 2024, Cassandra Webb experimenta visiones clarividentes que conectan a tres jóvenes con un futuro peligroso.","https://imgs.search.brave.com/xu5VGiC6xLS_GjdfyoCiXjBB73jK_7an72etuSZUGT0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzhlbmlrbjVy/ZHBzVnlRZDFxbnBP/cXBBQ1pxTy5qcGc"],
+  ["ssu",2024,"Venom: The Last Dance","FB","Reseña: En 2024, Eddie Brock y Venom huyen mientras su vínculo llega a un punto decisivo.","https://imgs.search.brave.com/BYVjodzPfxEZ8-NTu3Wed9J71Qe77mgkcKpKN041mTM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzFkeDZaUHRq/T1ZEb3BpWm94Wklp/dE5JZXM3cS5qcGc"],
+  ["ssu",2024,"Kraven the Hunter","F","Reseña: Relato de origen sobre Sergei Kravinoff antes de convertirse en un temido cazador.","https://imgs.search.brave.com/YxgdAEeHHUVp5EGBlwTbUiSiN7EQpvgoS76QyS749GE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL25ybGZKb3hQ/MUVrQlZFOXBVNjJM/Mjg3Smw0RC5qcGc"],
   ["ssu",9000,"Silk / Venom Animado","S","Reseña: Proyectos derivados en desarrollo dentro del catálogo arácnido/Sony."],
 
   // --- UNIVERSO X-MEN · LÍNEA ORIGINAL ---
@@ -715,27 +713,62 @@ const E = [
   ["xmod",2018,"Deadpool 2","FB","Reseña: En 2018, en la misma línea modificada, Wade visita la Mansión X y cruza caminos con los jóvenes X-Men, además de involucrarse con el futuro de Cable.","https://imgs.search.brave.com/PBtCuRxOBXZXYRpokD4H5yhoxhRthYrkZau8fvVLEJY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL29EU3AwOGh5/Q1V5OW9IdDJQMDNP/clhiS1NwcC5qcGc"],
   ["xmod",2020,"The New Mutants","F","Reseña: Cinco jóvenes mutantes permanecen encerrados en una instalación aislada dentro de esta rama.","https://imgs.search.brave.com/TiY1_wp0rHoa0Dur_kTxo13yucFrIyUlJrWEJZSjrCI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2VqQWltODho/S3lVV3hXN3dTZVJD/R3JmMmZ3VC5qcGc"],
   ["xmod",2024,"Deadpool & Wolverine","FB","Reseña: En 2024, Wade Wilson es reclutado por la TVA y se une a una variante de Wolverine en el Vacío, cruzándose con figuras como la Antorcha Humana, Blade y Elektra.","https://imgs.search.brave.com/nIhWrFzQliF04SyKzyu5IvblqJEwJf5Yp3W7473nUsU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3BuVDZ5UUkz/YWxEOER1OWpkclFN/WWs5eTdNVi5qcGc"],
-  ["xmod",2028,"Cruce en Doomsday","FB","Reseña: Punto de enlace de la línea modificada de los X-Men (Tierra-10005, con Profesor X y Magneto ya adultos/mayores tras la rama de Días del futuro pasado) con la incursión de Avengers: Doomsday en 2028."],
   ["xmod",2029,"Logan","FB","Reseña: En 2029, un Logan envejecido protege a la joven mutante Laura en el cierre de esta etapa.","https://imgs.search.brave.com/zVHBVG0BIYEqfu1gcfeG5fH1X8fBCcpqJdbJyIJksaM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2JHM3RyZVVa/UDhVQkc5YURaV2sz/SEVZaWo5RS5qcGc"],
 
   // --- 4 FANTÁSTICOS: 3 LÍNEAS SEPARADAS ---
-  ["ff2005",2005,"Fantastic Four (2005)","F","Reseña: En 2005, Reed Richards, Sue Storm, Johnny Storm y Ben Grimm obtienen superpoderes tras una tormenta cósmica y enfrentan a Víctor von Doom. (Línea 1 independiente)."],
-  ["ff2005",2007,"Fantastic Four: Rise of the Silver Surfer","F","Reseña: En 2007, los Cuatro Fantásticos enfrentan la llegada de Silver Surfer y a Galactus. (Continúa la Línea 1 independiente)."],
+  ["ff2005",2005,"Fantastic Four (2005)","F","Reseña: En 2005, Reed Richards, Sue Storm, Johnny Storm y Ben Grimm obtienen superpoderes tras una tormenta cósmica y enfrentan a Víctor von Doom. (Línea 1 independiente).","https://imgs.search.brave.com/oyB_QAO5IBunHAMt7xETKVQBbRVKVpYJnD2_umnaJTI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzlaNjh0Snhn/WDlnZjRnVDByRlpr/cVVoeFJZYy5qcGc"],
+  ["ff2005",2007,"Fantastic Four: Rise of the Silver Surfer","F","Reseña: En 2007, los Cuatro Fantásticos enfrentan la llegada de Silver Surfer y a Galactus. (Continúa la Línea 1 independiente).","https://imgs.search.brave.com/tZpF9IzDvj36w610tNadesocBCVLbIepV1mUgPKYisQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3NUY25nRld5/WHFPTFZhaXlUeFM3/bE95MHZnUy5qcGc"],
 
-  ["ff2015",2015,"Fantastic Four (2015)","F","Reseña: En 2015, un grupo de jóvenes científicos viaja a Planet Zero y adquiere habilidades incontrolables. (Línea 2 independiente)."],
+  ["ff2015",2015,"Fantastic Four (2015)","F","Reseña: En 2015, un grupo de jóvenes científicos viaja a Planet Zero y adquiere habilidades incontrolables. (Línea 2 independiente).","https://imgs.search.brave.com/Y-lTrLaZIwxt_J18OtW4h2DDx9XW0FyDoDRLDq7fWXU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3ZsczFPcnlR/bXNCZHpSWUprQmFv/T2NSc01RcC5qcGc"],
 
-  ["ff828",1964,"Fantastic Four: First Steps","F","Reseña: Ambientada en un mundo retrofuturista de inspiración sesentera (Tierra-828, en 1964), la primera familia de Marvel enfrenta una amenaza cósmica. (Línea 3 independiente)."],
-  ["ff828",1968,"Cruce hacia Avengers: Doomsday","FB","Reseña: Cruce de Tierra-828 en 1968 conectado directamente con el evento multiversal de Avengers: Doomsday en la Sagrada Línea."],
+  ["ff828",1964,"Fantastic Four: First Steps","F","Reseña: Ambientada en un mundo retrofuturista de inspiración sesentera (Tierra-828, en 1964), la primera familia de Marvel enfrenta una amenaza cósmica. (Línea 3 independiente).","https://imgs.search.brave.com/g4UPm9LNtHb8PecolcvCkiSh-c19dOjboPlP8TEA5qE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2haQkxuS0NT/cmxFM1lxMmczeTVQ/WUVoY0FqUi5qcGc"],
 
   // --- OTROS UNIVERSOS INDEPENDIENTES ---
-  ["blade",1998,"Blade","F","Reseña: En 1998, Eric Brooks, un híbrido humano-vampiro, libra una guerra secreta contra los vampiros y Deacon Frost."],
-  ["blade",2002,"Blade II","F","Reseña: En 2002, Blade se alía con un grupo de vampiros de élite y Whistler para combatir a los Segadores."],
-  ["blade",2004,"Blade: Trinity","F","Reseña: En 2004, Blade se une a los cazadores humanos Nightstalkers para derrotar a Drácula."],
+  ["blade",1998,"Blade","F","Reseña: En 1998, Eric Brooks, un híbrido humano-vampiro, libra una guerra secreta contra los vampiros y Deacon Frost.","https://imgs.search.brave.com/bMQqK_L-zCJUWwJ12N0cBfVaPXhKpSdW3szf-WkAQWg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3VqWXNYbkF6/WkoySE5WRjNHTGJZ/NERmZDZybS5qcGc"],
+  ["blade",2002,"Blade II","F","Reseña: En 2002, Blade se alía con un grupo de vampiros de élite y Whistler para combatir a los Segadores.","https://imgs.search.brave.com/ETSjcCIkwVTrw4yvuaigq49HPcqawjDJkqgdDvL3mG8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3hPRktsM2lx/all4M3QwZ2xhM2ly/MVBTT0pXYi5qcGc"],
+  ["blade",2004,"Blade: Trinity","F","Reseña: En 2004, Blade se une a los cazadores humanos Nightstalkers para derrotar a Drácula.","https://imgs.search.brave.com/JIt8XeT3wd9smdOrAcdlKaVLr7srQFED5OqwefDTJ98/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzZmN2lYdlBP/bmY4M01hTEIxSm1Q/elVvcjFyci5qcGc"],
 
-  ["dd03",2003,"Daredevil (Ben Affleck)","F","Reseña: En 2003, el abogado ciego Matt Murdock combate el crimen de noche como Daredevil en Nueva York."],
-  ["dd03",2005,"Elektra (Jennifer Garner)","F","Reseña: En 2005, resucitada tras los eventos de Daredevil, Elektra Natchios trabaja como asesina a sueldo y protege a una joven de La Mano."]
+  ["dd03",2003,"Daredevil (Ben Affleck)","F","Reseña: En 2003, el abogado ciego Matt Murdock combate el crimen de noche como Daredevil en Nueva York.","https://imgs.search.brave.com/DjTOpswfY5aOFLC00ELg70mOyVm8AyPNzENxivSKSJ0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3hPVGlXTEdx/Z08zSzZiMTVRbUVC/MHB3SE9UTi5qcGc"],
+  ["dd03",2005,"Elektra (Jennifer Garner)","F","Reseña: En 2005, resucitada tras los eventos de Daredevil, Elektra Natchios trabaja como asesina a sueldo y protege a una joven de La Mano.","https://imgs.search.brave.com/ESom1WJu4KgmyoYOgCI7jCLa-iGEzWKDgTMiUy9ZL4o/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL0FmN3pVQTNk/TlNIc0g1VHJId0g3/RnQ0UEJaOS5qcGc"]
 ];
 
+// Recuadros punteados de salto entre universos (sin portada)
+const CROSSOVER_MARKERS = [
+  {
+    key: "ff828::1968::Cruce hacia Avengers: Doomsday",
+    lane: "ff828",
+    year: 1968,
+    heading: "⑂ Cruce hacia la sagrada linea",
+    text: "Cruce de Tierra-828 en 1968 à la tierra-616 conectado directamente con el evento multiversal de Avengers: Doomsday.",
+    color: "#facc15"
+  },
+  {
+    key: "xmod::2028::Cruce en Doomsday",
+    lane: "xmod",
+    year: 2028,
+    heading: "⑂ Cruce en Doomsday",
+    text: "Enlace de la línea modificada de los X-Men (Tierra-10005) conectado directamente con el evento multiversal de Avengers: Doomsday en 2028.",
+    color: "#22d3ee"
+  },
+  {
+    key: "raimi::2024::Cruce en No Way Home",
+    lane: "raimi",
+    year: 2024,
+    heading: "⑂ Cruce en No Way Home",
+    text: "Salto de Peter Parker (Tierra-96283) hacia Tierra-616 conectado con Spider-Man: No Way Home.",
+    color: "#f87171"
+  },
+  {
+    key: "webb::2024::Cruce en No Way Home",
+    lane: "webb",
+    year: 2024,
+    heading: "⑂ Cruce en No Way Home",
+    text: "Salto de Peter Parker (Tierra-120703) hacia Tierra-616 conectado con Spider-Man: No Way Home.",
+    color: "#38bdf8"
+  }
+];
+
+// Recuadros punteados de cameos en El Vacío colocados tras el título indicado
 const VOID_MARKERS = [
   {
     afterKey: "blade::2004::Blade: Trinity",
@@ -866,6 +899,7 @@ let pendingUploadItem = null;
 let branchMarkerEl = null;
 
 const cardLookup = new Map();
+const markerLookup = new Map();
 const cellLookup = new Map();
 const imgsByKey = new Map();
 const framesByKey = new Map();
@@ -1112,37 +1146,44 @@ btnClearAll.onclick = () => {
   E.forEach(item => refreshImagesForKey(itemKey(item), item));
 };
 
-const years = [...new Set(E.map(e => e[1]))].sort((a,b) => a - b);
+const allYears = new Set([
+  ...E.map(e => e[1]),
+  ...CROSSOVER_MARKERS.map(m => m.year)
+]);
+const years = [...allYears].sort((a,b) => a - b);
 const activeLanes = new Set(L.map(x => x[0]));
 
-function createVoidMarkerEl(vm){
+function createBoxMarkerEl(cfg){
   const box = mk("div", "branch-marker");
-  box.style.setProperty("--mc", vm.color || "#22d3ee");
+  box.style.setProperty("--mc", cfg.color || "#22d3ee");
   box.append(
-    mk("strong", "", vm.heading),
-    document.createTextNode(vm.text)
+    mk("strong", "", cfg.heading),
+    document.createTextNode(cfg.text)
   );
   return box;
 }
 
 function computeColumnWidths(){
   const cardW = 152;
-  const markerW = 176;
+  const markerW = 184;
   const gapX = 54;
   return years.map(y => {
     let maxSpan = 210;
     L.forEach(([id]) => {
       if(!activeLanes.has(id)) return;
       const items = E.filter(e => e[0] === id && e[1] === y);
-      let count = items.length;
-      let extraW = 0;
+      const crossoversInCell = CROSSOVER_MARKERS.filter(cm => cm.lane === id && cm.year === y);
+      let count = items.length + crossoversInCell.length;
+      let extraW = crossoversInCell.length * (markerW - cardW);
+
       if(id === "xmod" && y === 1979){
         count += 1;
-        extraW += markerW + gapX;
+        extraW += markerW - cardW;
       }
       items.forEach(it => {
         if(VOID_MARKERS.some(vm => vm.afterKey === itemKey(it))){
-          extraW += markerW + gapX;
+          count += 1;
+          extraW += markerW - cardW;
         }
       });
       if(count > 0){
@@ -1156,6 +1197,7 @@ function computeColumnWidths(){
 
 function buildMatrix(){
   cardLookup.clear();
+  markerLookup.clear();
   cellLookup.clear();
   imgsByKey.clear();
   framesByKey.clear();
@@ -1194,15 +1236,20 @@ function buildMatrix(){
       cellLookup.set(`${id}::${y}`, cell);
 
       if(id === "xmod" && y === 1979){
-        const marker = mk("div", "branch-marker");
-        marker.style.setProperty("--mc", "#22d3ee");
-        marker.append(
-          mk("strong", "", "⑂ Nueva rama creada"),
-          document.createTextNode("Esta rama es creada luego de X-Men: Days of Future Past (2023 → 1973).")
-        );
+        const marker = createBoxMarkerEl({
+          heading: "⑂ Nueva rama creada",
+          text: "Esta rama es creada luego de X-Men: Days of Future Past (2023 → 1973).",
+          color: "#22d3ee"
+        });
         branchMarkerEl = marker;
         cell.append(marker);
       }
+
+      CROSSOVER_MARKERS.filter(cm => cm.lane === id && cm.year === y).forEach(cm => {
+        const cBox = createBoxMarkerEl(cm);
+        markerLookup.set(cm.key, cBox);
+        cell.append(cBox);
+      });
 
       laneItems.filter(item => item[1] === y).forEach(item => {
         const [, , title, kind] = item;
@@ -1268,7 +1315,7 @@ function buildMatrix(){
 
         const vm = VOID_MARKERS.find(v => v.afterKey === k);
         if(vm){
-          cell.append(createVoidMarkerEl(vm));
+          cell.append(createBoxMarkerEl(vm));
         }
       });
 
@@ -1304,8 +1351,12 @@ function drawForks(){
   FORKS.forEach(fk => {
     if(!activeLanes.has(fk.fromLane) || !activeLanes.has(fk.toLane)) return;
 
-    const srcEl = cardLookup.get(`${fk.fromLane}::${fk.fromTitle}`);
-    const dstEl = cardLookup.get(`${fk.toLane}::${fk.toTitle}`);
+    const srcEl = fk.fromMarkerKey
+      ? markerLookup.get(fk.fromMarkerKey)
+      : cardLookup.get(`${fk.fromLane}::${fk.fromTitle}`);
+    const dstEl = fk.toMarkerKey
+      ? markerLookup.get(fk.toMarkerKey)
+      : cardLookup.get(`${fk.toLane}::${fk.toTitle}`);
     if(!srcEl || !dstEl) return;
 
     const r1 = srcEl.getBoundingClientRect();
