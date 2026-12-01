@@ -205,18 +205,19 @@ header p{margin:6px 0 0;color:var(--mut)}
   display:none;
 }
 
-/* Indicador de rama creada tras Days of Future Past */
+/* Indicador de rama creada tras Days of Future Past y recuadros de cameo en El Vacío */
 .branch-marker{
+  --mc:#22d3ee;
   position:relative;
   z-index:4;
-  width:168px;
-  flex:0 0 168px;
+  width:176px;
+  flex:0 0 176px;
   padding:10px 12px;
   border-radius:10px;
-  border:1.5px dashed #22d3ee;
-  background:rgba(8,24,38,.92);
-  box-shadow:0 0 18px rgba(34,211,238,.22);
-  color:#cffafe;
+  border:1.5px dashed var(--mc);
+  background:color-mix(in srgb,var(--mc) 10%,#070c16);
+  box-shadow:0 0 18px color-mix(in srgb,var(--mc) 22%,transparent);
+  color:#e2e8f0;
   font-size:11px;
   line-height:1.35;
 }
@@ -225,7 +226,7 @@ header p{margin:6px 0 0;color:var(--mut)}
   font:700 12px/1.2 Oswald,sans-serif;
   letter-spacing:.03em;
   text-transform:uppercase;
-  color:#22d3ee;
+  color:var(--mc);
   margin-bottom:4px;
 }
 
@@ -559,9 +560,6 @@ const FORKS = [
   { fromLane:"mcu",   fromTitle:"Avengers: Endgame",          toLane:"rama",   toTitle:"What If…? (T1)" },
   { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"raimi",  toTitle:"Cruce en No Way Home" },
   { fromLane:"mcu",   fromTitle:"Spider-Man: No Way Home",    toLane:"webb",   toTitle:"Cruce en No Way Home" },
-  { fromLane:"xmod",  fromTitle:"Deadpool & Wolverine",       toLane:"blade",  toTitle:"Blade en El Vacío" },
-  { fromLane:"xmod",  fromTitle:"Deadpool & Wolverine",       toLane:"dd03",   toTitle:"Elektra en El Vacío" },
-  { fromLane:"xmod",  fromTitle:"Deadpool & Wolverine",       toLane:"ff2005", toTitle:"Antorcha Humana en El Vacío" },
   { fromLane:"xmod",  fromTitle:"Cruce en Doomsday",          toLane:"mcu",    toTitle:"Avengers: Doomsday" },
   { fromLane:"ff828", fromTitle:"Cruce hacia Avengers: Doomsday", toLane:"mcu", toTitle:"Avengers: Doomsday" }
 ];
@@ -616,7 +614,7 @@ const E = [
   ["mcu",2024,"Spider-Man: No Way Home","FB","Reseña: A finales de 2024, tras revelarse la identidad de Peter Parker, un hechizo altera el multiverso atrayendo a los Spider-Man de Tobey Maguire y Andrew Garfield.","https://imgs.search.brave.com/lOZmfDIfz42tKciQ7OkCZE2hmWGmNnyWh0xeTg7KLqc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3VKWVlpelN1/QTlZM0RDczBxUzRx/V3ZIZlpnNC5qcGc"],
   ["mcu",2024,"Doctor Strange in the Multiverse of Madness","FB","Reseña: Tras No Way Home en 2024, Stephen Strange y America Chavez huyen a través de distintas realidades para proteger el poder del multiverso.","https://imgs.search.brave.com/ax5guK3ySoRJPSC1bBoSzZvyqZEve6reVYpNxNa_BzA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1kb2N0/b3Itc3RyYW5nZS1p/bi10aGUtbXVsdGl2/ZXJzZS1vZi12MC1n/OGdlaWcxb25vaDgx/LmpwZz93aWR0aD02/NDAmY3JvcD1zbWFy/dCZhdXRvPXdlYnAm/cz1hNGRlN2ZhY2Q3/YzU2ZDBhNzQxNjhh/YjMzODJmMGE0YzZh/ZGMyY2Y1"],
   ["mcu",2024,"Hawkeye","S","Reseña: En la Navidad de 2024, Clint Barton intenta pasar las fiestas en Nueva York con su familia pero debe aliarse con Kate Bishop.","https://imgs.search.brave.com/23J1mQpR0V8P-05mhJvY0iiXK0atX8bp6HO8ZWDIgRo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2NWU1NiaFBH/ZFZxVzNZVmxrMld1/UU44dFUxRC5qcGc"],
-  ["mcu",2025,"Moon Knight","S","Reseña: En 2025, Steven Grant descubre que comparte cuerpo con el mercenario Marc Spector y que ambos están ligados al dios lunar Khonshu.","https://imgs.search.brave.com/XV_QRCw1wu4pXfuZQVjFFC35KGBdLsqHKt00Z8uhIOI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c3VwZXJoZXJvaHlw/ZS5jb20vd3AtY29u/dGVudC91cGxvYWRz/L3NpdGVzLzQvMjAy/Mi8wNS9tb29uLWtu/aWdodC1wb3N0ZXIu/anBn"],
+  ["mcu",2025,"Moon Knight","S","Reseña: En 2025, Steven Grant descubre que comparte cuerpo con el mercenario Marc Spector y que ambos están ligados al dios lunar Khonshu.","https://imgs.search.brave.com/XV_QRCw1wu4pXfuZQVjFFC35KGBdLsqHKt00Z8uhIOI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c3VwZXJoZXJvaHlw/ZS5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjIvMDkv/d2VyZXdvbGYtYnkt/bmlnaHQtcG9zdGVy/LmpwZWc_cT01MCZm/aXQ9Y3JvcCZ3PTc1/MCZkcHI9MS41"],
   ["mcu",2025,"Black Panther: Wakanda Forever","F","Reseña: Tras la muerte del rey T'Challa, Shuri y los líderes de Wakanda deben proteger su nación cuando surge una amenaza submarina liderada por Namor.","https://imgs.search.brave.com/O-18C8v98YF_50RQeU9i4zeDDHrCJu-qPXFk5fwAigA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1ibGFj/ay1wYW50aGVyLXdh/a2FuZGEtZm9yZXZl/ci12MC1zdnNkZjZv/cTlscjkxLmpwZz93/aWR0aD02NDAmY3Jv/cD1zbWFydCZhdXRv/PXdlYnAmcz01MWE1/NzU4YjkwYWFiODI3/Yjc0ZjM3Njc2YjRj/OTYzOWJkZjQxYjNl"],
   ["mcu",2025,"Echo","S","Reseña: Maya Lopez regresa a su ciudad natal en Oklahoma para reconectar con sus raíces y su familia.","https://imgs.search.brave.com/VezAiGTTIclAdcVMnSGbccfaX6kKq02-wZnN6wvHf0M/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1tYXJ2/ZWwtc3R1ZGlvcy1l/Y2hvLXYwLW1uNmg5/NG1pcDV5YjEuanBn/P3dpZHRoPTY0MCZj/cm9wPXNtYXJ0JmF1/dG89d2VicCZzPWIy/MmRmNGIwNjRhZjZj/N2FiYjllODExNDgz/NmNkMDg0N2M2YTEy/YzI"],
   ["mcu",2025,"She-Hulk: Attorney at Law","S","Reseña: La abogada Jennifer Walters obtiene poderes gamma similares a los de Hulk y encabeza una división legal de casos sobrehumanos.","https://imgs.search.brave.com/Fy3WzT2cai72WCmjP7bT8ZTXvekGCFv0Jm1I5mjgOAI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/b2ZmaWNpYWwtcG9z/dGVyLWZvci1zaGUt/aHVsay1hdHRvcm5l/eS1hdC1sYXctdjAt/aGppd3dqejd6MzA5/MS5qcGc_d2lkdGg9/NjQwJmNyb3A9c21h/cnQmYXV0bz13ZWJw/JnM9MTJlYjFjZmQy/NWZlZjUzZjU5YzRh/MGU1ZmJjNGQxZTVh/MTJkNjE4NA"],
@@ -723,7 +721,6 @@ const E = [
   // --- 4 FANTÁSTICOS: 3 LÍNEAS SEPARADAS ---
   ["ff2005",2005,"Fantastic Four (2005)","F","Reseña: En 2005, Reed Richards, Sue Storm, Johnny Storm y Ben Grimm obtienen superpoderes tras una tormenta cósmica y enfrentan a Víctor von Doom. (Línea 1 independiente)."],
   ["ff2005",2007,"Fantastic Four: Rise of the Silver Surfer","F","Reseña: En 2007, los Cuatro Fantásticos enfrentan la llegada de Silver Surfer y a Galactus. (Continúa la Línea 1 independiente)."],
-  ["ff2005",2009,"Antorcha Humana en El Vacío","FB","Reseña: Salto posterior a Fantastic Four: Rise of the Silver Surfer: Chris Evans retoma a Johnny Storm / Antorcha Humana (de la película de 2005) en El Vacío dentro de Deadpool & Wolverine.",undefined,true],
 
   ["ff2015",2015,"Fantastic Four (2015)","F","Reseña: En 2015, un grupo de jóvenes científicos viaja a Planet Zero y adquiere habilidades incontrolables. (Línea 2 independiente)."],
 
@@ -734,24 +731,39 @@ const E = [
   ["blade",1998,"Blade","F","Reseña: En 1998, Eric Brooks, un híbrido humano-vampiro, libra una guerra secreta contra los vampiros y Deacon Frost."],
   ["blade",2002,"Blade II","F","Reseña: En 2002, Blade se alía con un grupo de vampiros de élite y Whistler para combatir a los Segadores."],
   ["blade",2004,"Blade: Trinity","F","Reseña: En 2004, Blade se une a los cazadores humanos Nightstalkers para derrotar a Drácula."],
-  ["blade",2005,"Blade en El Vacío","FB","Reseña: Salto posterior a Blade: Trinity: Wesley Snipes retoma a Blade en el Vacío dentro de Deadpool & Wolverine.",undefined,true],
 
   ["dd03",2003,"Daredevil (Ben Affleck)","F","Reseña: En 2003, el abogado ciego Matt Murdock combate el crimen de noche como Daredevil en Nueva York."],
-  ["dd03",2005,"Elektra (Jennifer Garner)","F","Reseña: En 2005, resucitada tras los eventos de Daredevil, Elektra Natchios trabaja como asesina a sueldo y protege a una joven de La Mano."],
-  ["dd03",2006,"Elektra en El Vacío","FB","Reseña: Salto posterior a Elektra (Jennifer Garner): reaparece como Elektra en el Vacío dentro de Deadpool & Wolverine.",undefined,true]
+  ["dd03",2005,"Elektra (Jennifer Garner)","F","Reseña: En 2005, resucitada tras los eventos de Daredevil, Elektra Natchios trabaja como asesina a sueldo y protege a una joven de La Mano."]
+];
+
+const VOID_MARKERS = [
+  {
+    afterKey: "blade::2004::Blade: Trinity",
+    heading: "⑂ Blade en el vacío",
+    text: "Wesley Snipes retoma a Blade en el Vacío dentro de Deadpool & Wolverine (2024).",
+    color: "#c084fc"
+  },
+  {
+    afterKey: "dd03::2005::Elektra (Jennifer Garner)",
+    heading: "⑂ Elektra en el vacío",
+    text: "Jennifer Garner retoma a Elektra en el Vacío dentro de Deadpool & Wolverine (2024).",
+    color: "#fb7185"
+  },
+  {
+    afterKey: "ff2005::2007::Fantastic Four: Rise of the Silver Surfer",
+    heading: "⑂ Antorcha Humana en el vacío",
+    text: "Chris Evans retoma a Johnny Storm / Antorcha Humana en el Vacío dentro de Deadpool & Wolverine (2024).",
+    color: "#34d399"
+  }
 ];
 
 function getCardBadge(e){
-  if(e[6]) return "SALTO";
   const yr = e[1];
   return yr >= 9000 ? "FUTURO" : String(yr);
 }
 
-function getColumnHeaderLabel(yr, laneId){
+function getColumnHeaderLabel(yr){
   if(yr >= 9000) return "FUTURO";
-  const hasJumpHere = E.some(item => item[1] === yr && item[6] && (!laneId || item[0] === laneId));
-  const hasNormalHere = E.some(item => item[1] === yr && !item[6] && (!laneId || item[0] === laneId));
-  if(hasJumpHere && !hasNormalHere) return "⑂";
   return String(yr);
 }
 
@@ -1044,7 +1056,7 @@ function openReviewModal(cardEl, e){
   const [laneId, yr, title, kind, review] = e;
   const [, laneName, sub, color] = laneMap[laneId] || ["","","","#60a5fa"];
   const k = itemKey(e);
-  const yrLabel = e[6] ? "Salto al Vacío" : (yr >= 9000 ? "Próximamente" : String(yr));
+  const yrLabel = yr >= 9000 ? "Próximamente" : String(yr);
   const typeLabel = kind.includes("S") ? "Serie / Especial" : "Película";
   const currentUrl = customCovers[k] || e[5] || "";
   const isOff = hiddenImages.has(k);
@@ -1103,18 +1115,42 @@ btnClearAll.onclick = () => {
 const years = [...new Set(E.map(e => e[1]))].sort((a,b) => a - b);
 const activeLanes = new Set(L.map(x => x[0]));
 
+function createVoidMarkerEl(vm){
+  const box = mk("div", "branch-marker");
+  box.style.setProperty("--mc", vm.color || "#22d3ee");
+  box.append(
+    mk("strong", "", vm.heading),
+    document.createTextNode(vm.text)
+  );
+  return box;
+}
+
 function computeColumnWidths(){
   const cardW = 152;
+  const markerW = 176;
   const gapX = 54;
   return years.map(y => {
-    let maxInCol = 1;
+    let maxSpan = 210;
     L.forEach(([id]) => {
       if(!activeLanes.has(id)) return;
-      let count = E.filter(e => e[0] === id && e[1] === y).length;
-      if(id === "xmod" && y === 1979) count += 1;
-      if(count > maxInCol) maxInCol = count;
+      const items = E.filter(e => e[0] === id && e[1] === y);
+      let count = items.length;
+      let extraW = 0;
+      if(id === "xmod" && y === 1979){
+        count += 1;
+        extraW += markerW + gapX;
+      }
+      items.forEach(it => {
+        if(VOID_MARKERS.some(vm => vm.afterKey === itemKey(it))){
+          extraW += markerW + gapX;
+        }
+      });
+      if(count > 0){
+        const span = count * cardW + Math.max(0, count - 1) * gapX + extraW + 28;
+        if(span > maxSpan) maxSpan = span;
+      }
     });
-    return Math.max(210, maxInCol * cardW + (maxInCol - 1) * gapX + 28);
+    return maxSpan;
   });
 }
 
@@ -1159,6 +1195,7 @@ function buildMatrix(){
 
       if(id === "xmod" && y === 1979){
         const marker = mk("div", "branch-marker");
+        marker.style.setProperty("--mc", "#22d3ee");
         marker.append(
           mk("strong", "", "⑂ Nueva rama creada"),
           document.createTextNode("Esta rama es creada luego de X-Men: Days of Future Past (2023 → 1973).")
@@ -1228,6 +1265,11 @@ function buildMatrix(){
         cell.append(card);
 
         cardLookup.set(`${id}::${title}`, card);
+
+        const vm = VOID_MARKERS.find(v => v.afterKey === k);
+        if(vm){
+          cell.append(createVoidMarkerEl(vm));
+        }
       });
 
       matrix.append(cell);
